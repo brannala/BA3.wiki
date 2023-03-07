@@ -4,27 +4,31 @@ Bruce Rannala
 
 &copy;2007 University of California Davis
 
-Last updated 21 Feb 2023
+Last updated 6 Mar 2023
 
 ## 1 Installation
 
-The latest version of BA3 (version 3.0.4) can be downloaded 
+The latest version of BA3 (version 3.0.5) can be downloaded 
 [here](https://github.com/brannala/BA3/releases). Unzip the archive by
 double clicking the downloaded ﬁle. A folder will be created in your current directory
-containing the program documentation, source code and/or precompiled binary ﬁles for
+containing the source code and/or precompiled binary ﬁles for
 various computer operating systems. There is also an examples directory containing two
 example input ﬁles with samples from either 2 or 3 populations. If you have a compiler
 and are adventurous you can try compiling the source code (see below), otherwise refer 
 to the instructions below to use a precompiled binary ﬁle for your speciﬁc computer
 operating system. There are two different executable files for each operating system. The
-executable BA3SNP is intended for use with single nucleotide polymorphism (SNP) data and 
-allows a maximum of 4 alleles per locus, 30,000 loci, 20 populations and 2,000 individuals. 
-The executable BA3MSAT is intended for use with microsatellite (MSAT) data and allows a maximum
-of 500 alleles per locus, 500 loci, 100 populations and 5000 individuals.
+executable `BA3SNP` is intended for use with single nucleotide polymorphism (SNP) data and 
+allows a maximum of 4 alleles per locus, 50,000 loci, 100 populations and 5,000 individuals. 
+The executable `BA3MSAT` is intended for use with microsatellite (MSAT) data and allows a maximum
+of 500 alleles per locus, 500 loci, 100 populations and 5000 individuals. In the examples and
+discussion below the SNP program `BA3SNP` will often be used -- the commands are the same
+for both `BA3SNP` and `BA3MSAT` -- you should always use the appropriate executable file for your
+dataset (SNP or miscrosatellite).
 
 ### 1.1 Mac OS X
 #### Using Homebrew package manager
-The simplest way to install BA3 on Mac (or Linux) is using the [homebrew](https://brew.sh/) 
+
+The recommended way to install BA3 on Mac (or Linux) is using the [homebrew](https://brew.sh/) 
 package manager. Once you have homebrew installed on your machine you can install BA3 using
 the following commands (executed in the Terminal):
 ```
@@ -32,25 +36,36 @@ brew tap brannala/ba3
 brew install ba3
 ```
 The program will be installed and the commands `BA3SNP` and `BA3MSAT` will be available in
-the Terminal.
-Download the zip archived ﬁle with the latest version of the software here. Unzip the
+the Terminal. You will want to download the documentation and example files (BA3-docs-examples.zip) from 
+[here](https://github.com/brannala/BA3/releases).
+
+#### Using precompiled executables
+
+Download the zip archived ﬁle with the latest version of the software 
+[here](https://github.com/brannala/BA3/releases). Unzip the
 archive by double clicking the downloaded ﬁle. A folder will be created in your current 
-directory containing the program executable ﬁles BA3, example data ﬁles (in subfolder
+directory containing the program executable ﬁles `BA3SNP` and `BA3MSAT`, example data ﬁles (in subfolder
 examples), and this manual (in subfolder docs). Note that there are two binaries available:
-“pre7” for users running Mac OSX version 6 or earlier and ”post7” for users running Mac
-OS X version 7 and later.
+“M” for users of newer M1 or M2 CPU Macs and "I" for users of older Intel CPU Macs. The Intel executable
+will run on M1/M2 Macs but this is through emulation and is not recommended.
 
 ### 1.2 Windows
 
-Download the zip archived ﬁle with the latest version of the software here. Choose either
-the ﬁle BA3Windows32.zip or BA3Windows64.zip depending on whether you are run-
-ning a 32 bit (older) or 64 bit (newer) version of Windows. Unzip the archive by double
-clicking the downloaded ﬁle. A folder will be created in your current directory contain-
-ing the program executable ﬁle BA3.exe, example data ﬁles (in subfolder examples), and
-this manual (in subfolder docs). There are no longer and shared libraries that need to be
+Download the zip archived ﬁle with the latest version of the software [here](https://github.com/brannala/BA3/releases). 
+Choose either the ﬁle `BA3Windows32.zip` or `BA3Windows64.zip` depending on whether you are running a 32 bit (older) 
+or 64 bit (newer) version of Windows. Unzip the archive by double
+clicking the downloaded ﬁle. A folder will be created in your current directory containing 
+the program executable ﬁles `BA3SNP.exe` and `BA3MSAT.exe`, example data ﬁles (in subfolder examples), and
+this manual (in subfolder docs). There are no longer any shared libraries that need to be
 installed for the Windows version of BA3.
 
-1
+### 1.3 Linux
+
+Download the zip or tar.gz archived ﬁle with the latest version of the software 
+[here](https://github.com/brannala/BA3/releases). Unzip the
+archive by double clicking the downloaded ﬁle. A folder will be created in your current 
+directory containing the program executable ﬁles `BA3SNP` and `BA3MSAT`, example data ﬁles (in subfolder
+examples), and this manual (in subfolder docs). 
 
 ### 1.3 Compiling the program
 
@@ -58,32 +73,61 @@ You do not need to compile the program if you have been successful following eit
 steps 1.1 or 1.2 above. The source code for the program is found in the source tarball
 distribution ﬁle named BA3-*.*.*.tar.gz where * indicate the version numbers. The
 program uses routines from the gnu scientiﬁc library (gsl) and this library (and header
-ﬁles) must be installed prior to compiling. The gsl library can be found here. If using a
-command line C++ compiler (e.g., g++, c++, etc), with gsl installed, simply execute the
+ﬁles) must be installed prior to compiling. The gsl library can be found [here](https://www.gnu.org/software/gsl/). 
+It is recommended that you install the gsl library using a package manager such
+as apt in Ubuntu linux or homebrew on Macs. If using a
+command line C++ compiler (e.g., g++, c++, etc), with gsl installed in the standard location, simply execute the
 following terminal commands in the directory that contains the source tarball:
 ```
 tar -xvzf BA3-*.tar.gz
 cd BA3-*
 ./make all
 ```
-This should install the executable ﬁle BA3 into an appropriate bin directory that is in the
-user’s default shell path (often /usr/bin or /local/bin) and typing BA3 at the command
-prompt will then execute the program. The procedures for compiling in Windows using
-the Cygwin package are essentially identical.
+This will create the executable ﬁles `BA3SNP` and `BA3MSAT`  in the current directory and typing ./BA3 at the command
+prompt will then execute the program. The procedures for compiling in Windows using the Cygwin package are essentially identical.
 
 ## 2 Running the program
 
 The BA3 program is a command line program. If you are familiar with the unix terminal 
 you will ﬁnd it straightforward to use as it adheres to standard unix conventions for
 command line options, etc. If you have never used a terminal (command line) program
-you can ﬁnd a beginners guide here. Detailed instructions for running the program on
+you can ﬁnd a beginners guide [here](https://people.ischool.berkeley.edu/~kevin/unix-tutorial/toc.html). 
+Detailed instructions for running the program on
 the Mac OS X (or other unix-based) operating system are provided below.
 
 ### 2.1 Getting BA3 up and running on Mac OS X or Unix
-
+#### 2.1.1 Running BA3 installed with Homebrew
+Download the examples and documentation `BA3-docs-examples.zip` and uncompress. If you uncompress 
+the files on your desktop then in the Terminal type:
+```
+cd /Users/<login>/Desktop/BA3-docs-examples
+```
+to run a 3 population example dataset using the microsatellite version of the program type:
+```
+BA3MSAT -v examples/3pop.txt
+```
+You can also test the SNP version of the program since the example datasets only have 2 alleles per locus:
+```
+BA3SNP -v examples/3pop.txt
+```
+Note that in the examples that follow the prefix `./` is used before the program command name (e.g., `BA3SNP`), for example
+```
+./BA3SNP -v test.txt
+```
+This prefix represents the current working directory in Unix and should only be used when the executable files
+were manually installed and the program is being run from the directory containing the executable files.
+If you installed the program using Homebrew then the executables will already be in your path and so the prefix is not needed.
+You would instead execute the above command as
+```
+BA3SNP -v text.txt
+```
+If you incorrectly use the prefix Unix will complain that the executable file does not exist
+`./BA3SNP: No such file or directory`.
+#### 2.1.2 Running BA3 installed from binaries on Mac or Linux
 To run the program, you will ﬁrst need to start the terminal application which can be
 found in the Applications/Utilities folder on a Mac. A short tutorial on using the Mac OS
-X terminal can be found here. The following description assumes that you have unzipped
+X terminal can be found [here](https://www.library.unlv.edu/sites/default/files/inline-images/wRkOVKa8PENf9196S4Q6Kpjbo7QwuzviXOI20clS9QHEPtJQY6.pdf). 
+The following description assumes that you have unzipped
 the BA3 distribution ﬁle on the Desktop. If you have placed it elsewhere you will need to
 change the commands to indicate the correct ﬁle path. Once you open terminal you will
 see a command line prompt. On a Mac, at the prompt type:
@@ -97,16 +141,18 @@ the current working directory from the user’s home directory (the default) to 
 where the BA3 program binary resides. To run the program using an example data
 ﬁle with 3 populations (contained in the subdirectory examples) type the following command:
 ```
-./BA3 -v examples/3pop.txt
+./BA3SNP -v examples/3pop.txt
 ```
 The preﬁx ./ means “current directory” and tells the operating system to look for the
 program ﬁle named BA3 in the current working directory. The program option -v speciﬁes
 “verbose” output and causes BA3 to print out more detailed information to the screen
-when the program is running. You should see output similar to the following:
+when the program is running. 
+#### 2.1.3 Program screen output
+You should see output similar to the following:
 ```
 
-                       BayesAss Edition 3.0.4 (BA3)
-                           Released: 09/28/2015
+                       BayesAss Edition 3.0.5 (BA3)
+                           Released: 3/6/2023
                                Bruce Rannala
                Department of Evolution and Ecology at UC Davis
 
@@ -138,15 +184,15 @@ this ﬁle to open it with the Mac text editor and see the results.
 ### 2.2 Getting BA3 up and running on Windows
 
 You will ﬁrst need to run the Windows ”Command Prompt” program which will open a
-console that you can use to run the BA3.exe program. At the command prompt use the
-”cd” command to move to the directory where the ﬁle BA3.exe is found. For example,
+console that you can use to run the `BA3SNP.exe` or `BA3MSAT.exe` programs. At the command prompt use the
+”cd” command to move to the directory where the ﬁles `BA3SNP.exe` and `BA3MSAT.exe` are found. For example,
 ```
 C:\Users\bruce>cd Desktop\BA3Windows32
 C:\Users\bruce\Desktop\BA3Windows32
 ```
 To run the example ﬁle 3pop.txt verbosely use the command:
 ```
-C:\Users\bruce\Desktop\BA3Windows32>BA3.exe -v examples\3pop.txt
+C:\Users\bruce\Desktop\BA3Windows32>BA3MSAT.exe -v examples\3pop.txt
 ```
 ## 3 Data ﬁle format
 
@@ -174,18 +220,18 @@ the way the program runs and the level of detail in the output that it produces.
 command line options are given after the program name and before the input ﬁle name.
 For example,
 ```
-./BA3 -v -i=10000000 -o myout.txt myin.txt
+./BA3SNP -v -i=10000000 -o myout.txt myin.txt
 ```
 executes the program for 1 million iterations using verbose output, writing the output to
 the ﬁle myout.txt and using the input ﬁle myin.txt. Some options such as the option
 specifying the number of iterations, `-i`, take parameter values while others such as `-v`
 do not. Parameter values should follow the option speciﬁer and may, or may not, be
-separated from the option speciﬁer by a space or an `=` sign. For example, the following
-are all equivalent ways to specify 1, 000, 000 iterations:
+separated from the option speciﬁer by a space. For example, the following
+are all equivalent ways to specify 1,000,000 iterations:
 ```
-./BA3 -i1000000 myin.txt
-./BA3 -i 1000000 myin.txt
-./BA3 -i=1000000 myin.txt
+./BA3SNP -i1000000 myin.txt
+./BA3SNP -i 1000000 myin.txt
+./BA3SNP -i  1000000 myin.txt
 ```
 Table 1 lists all the command line options with a brief description of their parameters and
 effects. Each option is described in detail in the remainder of this section. Following Unix
@@ -194,44 +240,43 @@ preceded by - and a longer, one word form preceded by --, for example the ”ver
 output” command can be speciﬁed on the command line as either `-v` or `--verbose`. The
 longer forms are available solely because some persons ﬁnd them easier to remember.
 
-| Option            | Values                | Effect                                      |
-|:------------------|:----------------------|:--------------------------------------------|
-| -a --deltaA       | 0 < ∆A ≤ 1.0          | Mixing parameter for allele frequencies     |
-| -b --burnin       | Positive integer      | Number of iterations to discard as burnin   |
-| -f --deltaF       | 0 < ∆F ≤ 1.0          | Mixing parameter for inbreeding coefﬁcients |
-| -g --genotypes    | None                  | Output genotypes and migrant ancestries     |
-| -i --iterations   | Positive integer      | Number of iterations for MCMC               |
-| -m --deltaM       | 0 < ∆M ≤ 1.0          | Mixing parameter for migration rates        |
-| -n --sampling     | Positive integer      | Interval between samples for MCMC           |
-| -o --output       | String                | Output file name                            |
-| -s --seed         | Positive integer      | Seed for random number generator            |
-| -p --nolikelihood | None                  | Fix likelihood to 1 and generate priors     |
-| -t --trace        | None                  | Create a trace ﬁle to monitor convergence   |
-| -u --settings     | None                  | Output options and parameter settings       |
-| -v --verbose      | None                  | Use verbose screen output                   |
-|                   | $0 < \Delta_A \leq 1$ |                                             |
+| Option            | Values                  | Effect                                      |
+|:------------------|:------------------------|:--------------------------------------------|
+| -a --deltaA       | $0 < \Delta_A \leq 1.0$ | Mixing parameter for allele frequencies     |
+| -b --burnin       | Positive integer        | Number of iterations to discard as burnin   |
+| -f --deltaF       | $0 < \Delta_F \leq 1.0$ | Mixing parameter for inbreeding coefﬁcients |
+| -g --genotypes    | None                    | Output genotypes and migrant ancestries     |
+| -i --iterations   | Positive integer        | Number of iterations for MCMC               |
+| -m --deltaM       | $0 < \Delta_M \leq 1.0$ | Mixing parameter for migration rates        |
+| -n --sampling     | Positive integer        | Interval between samples for MCMC           |
+| -o --output       | String                  | Output file name                            |
+| -s --seed         | Positive integer        | Seed for random number generator            |
+| -p --nolikelihood | None                    | Fix likelihood to 1 and generate priors     |
+| -t --trace        | None                    | Create a trace ﬁle to monitor convergence   |
+| -u --settings     | None                    | Output options and parameter settings       |
+| -v --verbose      | None                    | Use verbose screen output                   |
 
 **Table 1:** Options available for BA3 program
 
 ### 4.1 Random number generator seed
 
 The option -s (--seed) is used to specify a positive integer used to ”seed” the random
-number generator algorithm. A deterministic algorithm is used to generate pseudo-
-random numbers during the MCMC such that the sequence of random numbers is en-
-tirely determined by the starting seed. Thus, separate runs of the program started using
-same seed will produce exactly the same outcome. To test whether the program is con-
-verging it is important to carry out several independent runs initiated with different seeds.
+number generator algorithm. A deterministic algorithm is used to generate pseudorandom 
+numbers during the MCMC such that the sequence of random numbers is entirely determined 
+by the starting seed. Thus, separate runs of the program started using
+same seed will produce exactly the same outcome. To test whether the program is converging 
+it is important to carry out several independent runs initiated with different seeds.
 To start the program using 10456 as the random number seed use the following command:
 ```
-./BA3 -s=104656
+./BA3SNP -s104656
 ```
 If no seed is speciﬁed the default seed is 10.
 
 ### 4.2 MCMC iterations, burn-in and sampling interval
 
 The command line option -i (--iterations) speciﬁes the number of iterations for the
-Markov chain Monte Carlo (MCMC) analysis. By default the program uses 5, 000, 000 it-
-erations. The number of iterations is an important factor in determining whether a MCMC
+Markov chain Monte Carlo (MCMC) analysis. By default the program uses 5,000,000 
+iterations. The number of iterations is an important factor in determining whether a MCMC
 analysis has converged (see below). In general, a greater number of iterations will be more
 likely to insure convergence but the run-time of the program also increases in proportion
 to the number of iterations. The value of the number of iterations should be a positive
@@ -246,7 +291,7 @@ will be used to estimate parameters. Burn-in length is chosen such that the chai
 to have reached the stationary distribution before sampling begins. The burn-in length
 must obviously be less than the total number of iterations. For example,
 ```
-./BA3 -i10000000 -b1000000 test.txt
+./BA3SNP -i10000000 -b1000000 test.txt
 ```
 will run the MCMC for 10 million iterations, discarding the ﬁrst 1 million iterations. In
 this case, 9 million iterations are available for sampling. The option -n (--sampling) is
@@ -254,21 +299,21 @@ used to specify a positive integer that is the interval between samples. This in
 obviously be less than the number of iterations minus the burn-in, but will typically be
 much smaller, perhaps 100 or 1000. For example,
 ```
-./BA3 -i10000000 -b1000000 -n1000 test.txt
+./BA3SNP -i10000000 -b1000000 -n1000 test.txt
 ```
 will run the MCMC for 10 million iterations, discarding the ﬁrst 1 million iterations and
-sampling every 1000 iterations from the remaining 9 million iterations, producing a sam-
-ple of 9000 observations from the chain that will be used to estimate parameters.
+sampling every 1000 iterations from the remaining 9 million iterations, producing a 
+sample of 9000 observations from the chain that will be used to estimate parameters.
 
 ### 4.3 MCMC mixing parameters
 
-For continuous parameters such as migration rates, allele frequencies and inbreeding co-
-efﬁcients, the size of the proposed change to the parameter value at each iteration of the
+For continuous parameters such as migration rates, allele frequencies and inbreeding 
+coefﬁcients, the size of the proposed change to the parameter value at each iteration of the
 MCMC can be adjusted. These adjustments are used to ﬁne-tune the acceptance rates
 for proposals (see discussion below). There are 3 mixing parameter adjustments: -a
 (--deltaA), -f (--deltaF) and -m (--deltaM) that adjust the proposal size for the allele
-frequencies, inbreeding coefﬁcients and migration rates, respectively. Each mixing pa-
-rameter should be a number between 0 and 1, with the size of the proposed move being
+frequencies, inbreeding coefﬁcients and migration rates, respectively. Each mixing 
+parameter should be a number between 0 and 1, with the size of the proposed move being
 proportional to the magnitude of this number.
 
 ### 4.4 Options for printing output
@@ -277,7 +322,7 @@ By default, the output produced by BA3 is written to a ﬁle named BA3out.txt th
 program creates in the current working directory. An alternative name for the output ﬁle
 can be speciﬁed using the option -o (--output). For example,
 ```
-./BA3 -o myout.txt test.txt
+./BA3SNP -o myout.txt test.txt
 ```
 executes the program using the input ﬁle test.txt and writes the output to a ﬁle named
 `myout.txt`. The option `-t (--trace)` speciﬁes whether a trace output ﬁle is created that
@@ -309,12 +354,12 @@ explanation of the screen output generated using option `-v`.
 
 ### 5.1 Understanding BA3 screen output
 
-Running the BA3 program using the command `./BA3 -v examples/3pop.txt` produces
+Running the BA3 program using the command `./BA3SNP -v examples/3pop.txt` produces
 the following screen output:
 ```
 
-                       BayesAss Edition 3.0.4 (BA3)
-                           Released: 09/28/2015
+                       BayesAss Edition 3.0.5 (BA3)
+                           Released: 3/6/2023
                                Bruce Rannala
                Department of Evolution and Ecology at UC Davis
 
@@ -338,10 +383,10 @@ current state of the chain will be printed to screen as follows:
 logP(M): -1618.76 logL(G): -3087.23 logL: -4705.99 % done: [0.07]
 % accepted: (0.31, 0.25, 0.66, 0.76, 0.60)
 ```
-The ﬁrst value `logP(M)` is the log probability of the current conﬁguration of migrant an-
-cestries among individuals, conditional on the current migration rates. The second value
-`logL(G)` is the log-likelihood of the genotype data given the migrant ancestries of indi-
-viduals and the current population allele frequencies. The third value logL is the sum of
+The ﬁrst value `logP(M)` is the log probability of the current conﬁguration of migrant 
+ancestries among individuals, conditional on the current migration rates. The second value
+`logL(G)` is the log-likelihood of the genotype data given the migrant ancestries of 
+individuals and the current population allele frequencies. The third value logL is the sum of
 these two terms. The value in brackets (or parentheses) after done is the percentage of the
 total iterations that have been completed. This proportion is displayed in square brackets
 if the chain is still in the burn-in phase, otherwise it is displayed in parentheses. The ﬁnal
@@ -356,26 +401,26 @@ parameters from left to right:
 
 ### 5.2 Adjustment of mixing parameters
 
-The acceptance rates for proposed changes to parameters 1, 3 and 4 in the above list (mi-
-gration rates, allele frequencies and inbreeding coefﬁcients, respectively) can be adjusted
+The acceptance rates for proposed changes to parameters 1, 3 and 4 in the above list 
+(migration rates, allele frequencies and inbreeding coefﬁcients, respectively) can be adjusted
 by changing the values of the respective mixing parameters. If the acceptance rate is too
 high, the chain does not mix well, often proposing values very near the current value
 (which are accepted) and failing to adequately explore the state space. If the acceptance
 rate is too low the chain rarely accepts the proposed moves which are too different from
-the current value – this also causes poor mixing. Empirical analyses suggest that an ac-
-ceptance rate between 20% and 60% is optimal. In the above example, the acceptance rate
-for proposed changes to migration rate is about 31 % which is adequate. However, the ac-
-ceptance rates for proposed changes to the allele frequencies and inbreeding coefﬁcients
-are 66% and 76% respectively, which are both a bit high. One can decrease the accep-
-tance rate by proposing larger moves (or increase the rate by proposing smaller ones). In
+the current value – this also causes poor mixing. Empirical analyses suggest that an 
+acceptance rate between 20% and 60% is optimal. In the above example, the acceptance rate
+for proposed changes to migration rate is about 31% which is adequate. However, the 
+acceptance rates for proposed changes to the allele frequencies and inbreeding coefﬁcients
+are 66% and 76% respectively, which are both a bit high. One can decrease the acceptance 
+rate by proposing larger moves (or increase the rate by proposing smaller ones). In
 this case, we want to decrease the acceptance rate so we will try increasing the proposal
-step size for the mixing parameters associated with proposed moves of both the allele fre-
-quencies and inbreeding coefﬁcients. The default values of all the mixing parameters are
+step size for the mixing parameters associated with proposed moves of both the allele 
+frequencies and inbreeding coefﬁcients. The default values of all the mixing parameters are
 0.10. We will try increasing the proposal step length to 0.30 for both these proposals. Stop
 the program by typing Control-C in the terminal, then start it again using the following
 command options:
 ```
-./BA3 -v -a0.30 -f0.30 examples/3pop.txt
+./BA3SNP -v -a0.30 -f0.30 examples/3pop.txt
 ```
 The output from the MCMC run is now as follows:
 ```
@@ -386,7 +431,7 @@ This is much better, but the acceptance rate for proposed changes to the inbreed
 ﬁcients is still a bit high at 45%. We therefore again kill the program run using `Control-C`
 and try again with the following mixing parameters:
 ```
-./BA3 -v -a0.30 -f0.50 examples/3pop.txt
+./BA3SNP -v -a0.30 -f0.50 examples/3pop.txt
 ```
 The output from the MCMC run is now as follows:
 ```
@@ -396,8 +441,8 @@ logP(M): -1618.38 logL(G): -3115.25 logL: -4733.63 % done: [0.08]
 The acceptance rates now look okay so we will next try some longer runs with these
 values for the mixing parameters and create a trace ﬁle to examine convergence. Note
 that it may not always be possible to obtain acceptance rates in the recommended target
-range. If the likelihood surface is very ﬂat, for example, as may occur with weakly infor-
-mative data, acceptance rates above 0.6 may occur even with a proposal step length of 1.
+range. If the likelihood surface is very ﬂat, for example, as may occur with weakly 
+informative data, acceptance rates above 0.6 may occur even with a proposal step length of 1.
 In such cases, the mixing may still be satisfactory as indicated by the trace plot or other
 MCMC diagnostics. Also note that because the individual migrant ancestry and the miss-
 ing genotypes are both discrete parameters the proposal step lengths are not adjustable
@@ -412,7 +457,7 @@ posterior acceptance rates for these parameters may be very small but the MCMC r
 are still reliable. Enter the following to initiate a longer run with the random seed 100,
 creating a trace ﬁle and printing the output to a ﬁle named `run1out.txt`:
 ```
-./BA3 -v -a0.30 -f0.50 -t -s100 -i10000000 -b1000000 -n100 \
+./BA3SNP -v -a0.30 -f0.50 -t -s100 -i10000000 -b1000000 -n100 \
 -o run1out.txt examples/3pop.txt
 ```
 
@@ -529,10 +574,10 @@ created using the Tracer program
 
 ### 5.5 Interpreting the individual ancestry output in BA3indiv.txt
 
-If the command line option `-g` is used the ﬁle `BA3indiv.txt` is created in the current work-
-ing directory at the end of the MCMC run. If we use the command
+If the command line option `-g` is used the ﬁle `BA3indiv.txt` is created in the current 
+working directory at the end of the MCMC run. If we use the command
 ```
-./BA3 -v -g -a0.30 -f0.50 -t -s100 -i10000000 -b1000000 -n100 \
+./BA3SNP -v -g -a0.30 -f0.50 -t -s100 -i10000000 -b1000000 -n100 \
 -o run1out.txt examples/3pop.txt
 ```
 this produces a `BA3indiv.txt` ﬁle containing an entry for each individual such as the
@@ -546,10 +591,10 @@ Migrant ancestry>>
 [0,1]:0.000 [1,1]:0.002 [2,1]:0.001
 [0,2]:0.000 [1,2]:0.035 [2,2]:0.031
 ```
-This entry is for individual ind0 sampled from population 0. The genotypes of the in-
-dividual are listed ﬁrst followed by the posterior probabilities of migrant ancestry. The
-notation [i, j] : indexes the population source i and generation j (0=nonmigrant, 1=1st gen-
-eration migrant, 2=second generation migrant) of migrant ancestry. For example, [0,0] is
+This entry is for individual ind0 sampled from population 0. The genotypes of the individual 
+are listed ﬁrst followed by the posterior probabilities of migrant ancestry. The
+notation [i, j] : indexes the population source i and generation j (0=nonmigrant, 1=1st 
+generation migrant, 2=second generation migrant) of migrant ancestry. For example, [0,0] is
 the category of nonmigrants from population 0. If j = 0 the only possible non-zero entry
 is the source population for the individual (in this example popullation 0). If j > 0 the
 only possible non-zero entries are for populations other than the source population. In
@@ -568,15 +613,15 @@ Migrant ancestry>>
 ```
 Here the individual appears most likely to be a ﬁrst generation migrant from population 2 
 (probability 0.483) although there is also non-negligible probability associated with
-the possibilities that the individual is either a non-migrant (probability 0.175) or a ﬁrst-
-generation migrant from population 1 (probability 0.242).
+the possibilities that the individual is either a non-migrant (probability 0.175) or a 
+ﬁrst-generation migrant from population 1 (probability 0.242).
 
 ### 5.6 The Priors
 
 The prior on allele frequencies is uniform Dirichlet. So, with two alleles the prior means
 are $1/2$, with three alleles they are $1/3$ and so on. The prior distribution of the F statistic
 is uniform on the interval (0, 1) with a mean of $1/2$. The prior on migration rates is
-uniform with the constraint that $m_{ii} \geq 2/3$ and $\sum_i\sum_{j \neq i} m_{ij} \leq 1/3$. The prior means for n
+uniform with the constraint that $m_{ii} \geq 2/3$ and $\sum_i\sum_{j \neq i} m_{ij} \leq 1/3$. The prior means for $n$
 populations are
 
 $\overline{m}_{ii} = \frac{1}{n} + \frac{2}{3} \left(\frac{n-1}{n}\right),$
