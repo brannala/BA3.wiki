@@ -221,7 +221,7 @@ the way the program runs and the level of detail in the output that it produces.
 command line options are given after the program name and before the input ﬁle name.
 For example,
 ```
-./BA3SNP -v -i=10000000 -o myout.txt myin.txt
+./BA3SNP -v -i10000000 -o myout.txt myin.txt
 ```
 executes the program for 1 million iterations using verbose output, writing the output to
 the ﬁle myout.txt and using the input ﬁle myin.txt. Some options such as the option
