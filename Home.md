@@ -63,6 +63,34 @@ archive by double clicking the downloaded file. A folder will be created in your
 directory containing the program executable file `BA3`, example data files (in subfolder
 examples), and this manual (in subfolder docs).
 
+#### Installing required libraries
+
+The Linux binary requires the GNU Scientific Library (GSL) and HTSlib to be installed on your system.
+Install them using your distribution's package manager:
+
+**Ubuntu/Debian:**
+```
+sudo apt-get update
+sudo apt-get install libgsl27 libhts3
+```
+
+**Fedora:**
+```
+sudo dnf install gsl htslib
+```
+
+**CentOS/RHEL:**
+```
+sudo yum install gsl htslib
+```
+
+**Arch Linux:**
+```
+sudo pacman -S gsl htslib
+```
+
+After installing the libraries, the `BA3` binary should run without issues.
+
 ### 1.4 Compiling the program
 
 You do not need to compile the program if you have been successful following either
