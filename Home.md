@@ -71,7 +71,7 @@ Install them using your distribution's package manager:
 **Ubuntu/Debian:**
 ```
 sudo apt-get update
-sudo apt-get install libgsl27 libhts3
+sudo apt-get install libgsl-dev libhts-dev
 ```
 
 **Fedora:**
