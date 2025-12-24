@@ -8,65 +8,62 @@ Last updated 23 Dec 2025
 
 ## 1 Installation
 
-The latest version of BA3 (version 3.4.0) can be downloaded
-[here](https://github.com/brannala/BA3/releases). Unzip the archive by
-double clicking the downloaded file. A folder will be created in your current directory
-containing the source code and/or precompiled binary files for
-various computer operating systems. There is also an examples directory containing
-example input files with samples from either 2 or 3 populations. If you have a compiler
-and are adventurous you can try compiling the source code (see below), otherwise refer
-to the instructions below to use a precompiled binary file for your specific computer
-operating system.
+The latest version of BA3 can be downloaded from the
+[releases page](https://github.com/brannala/BA3/releases). Each release includes
+precompiled binaries for macOS, Windows, and Linux, as well as the source code.
+The binary archives contain the executable, example data files, and documentation.
 
 **Note:** As of version 3.4.0, there is a single unified executable `BA3` that handles both
 SNP and microsatellite data. The program supports up to 500 alleles per locus, 100,000 loci,
 100 populations, and 20,000 individuals. Memory is allocated dynamically based on your dataset size.
 
 ### 1.1 Mac OS X
-#### Using Homebrew package manager
 
-The recommended way to install BA3 on Mac (or Linux) is using the [homebrew](https://brew.sh/)
-package manager. Once you have homebrew installed on your machine you can install BA3 using
-the following commands (executed in the Terminal):
+#### Using Homebrew (recommended)
+
+The easiest way to install BA3 on Mac is using the [Homebrew](https://brew.sh/)
+package manager. Once you have Homebrew installed, run:
 ```
 brew tap brannala/ba3
 brew install ba3
 ```
-The program will be installed and the command `BA3` will be available in
-the Terminal. You will want to download the documentation and example files (BA3-docs-examples.zip) from
-[here](https://github.com/brannala/BA3/releases).
+The `BA3` command will then be available in Terminal. Download the example files from the
+[releases page](https://github.com/brannala/BA3/releases) if needed.
 
-#### Using precompiled executables
+#### Using precompiled binary
 
-Download the zip archived file with the latest version of the software
-[here](https://github.com/brannala/BA3/releases). Unzip the
-archive by double clicking the downloaded file. A folder will be created in your current
-directory containing the program executable file `BA3`, example data files (in subfolder
-examples), and this manual (in subfolder docs). Note that there are two binaries available:
-"M" for users of newer M1 or M2 CPU Macs and "I" for users of older Intel CPU Macs. The Intel executable
-will run on M1/M2 Macs but this is through emulation and is not recommended.
+1. Download `BA3-v*-macos-arm64.tar.gz` from the [releases page](https://github.com/brannala/BA3/releases)
+2. Extract the archive:
+   ```
+   tar -xzf BA3-v*-macos-arm64.tar.gz
+   cd BA3-macos
+   ```
+3. Run the program:
+   ```
+   ./BA3 examples/3pop.txt
+   ```
+
+**Note:** The macOS binary is built for Apple Silicon (M1/M2/M3/M4) Macs. Users with older Intel Macs
+should compile from source (see Section 1.4) or use Homebrew.
 
 ### 1.2 Windows
 
-Download the zip archived file with the latest version of the software [here](https://github.com/brannala/BA3/releases).
-Choose either the file `BA3Windows32.zip` or `BA3Windows64.zip` depending on whether you are running a 32 bit (older)
-or 64 bit (newer) version of Windows. Unzip the archive by double
-clicking the downloaded file. A folder will be created in your current directory containing
-the program executable file `BA3.exe`, example data files (in subfolder examples), and
-this manual (in subfolder docs).
+1. Download `BA3-v*-windows-x86_64.zip` from the [releases page](https://github.com/brannala/BA3/releases)
+2. Extract the zip file by right-clicking and selecting "Extract All"
+3. Open Command Prompt and navigate to the extracted folder:
+   ```
+   cd Downloads\BA3-windows
+   ```
+4. Run the program:
+   ```
+   BA3.exe examples\3pop.txt
+   ```
 
 ### 1.3 Linux
 
-Download the zip or tar.gz archived file with the latest version of the software
-[here](https://github.com/brannala/BA3/releases). Unzip the
-archive by double clicking the downloaded file. A folder will be created in your current
-directory containing the program executable file `BA3`, example data files (in subfolder
-examples), and this manual (in subfolder docs).
-
 #### Installing required libraries
 
-The Linux binary requires the GNU Scientific Library (GSL) and HTSlib to be installed on your system.
-Install them using your distribution's package manager:
+The Linux binary requires the GNU Scientific Library (GSL) and HTSlib. Install them first:
 
 **Ubuntu/Debian:**
 ```
@@ -89,7 +86,15 @@ sudo yum install gsl htslib
 sudo pacman -S gsl htslib
 ```
 
-After installing the libraries, the `BA3` binary should run without issues.
+#### Running the program
+
+1. Download `BA3-v*-linux-x86_64.tar.gz` from the [releases page](https://github.com/brannala/BA3/releases)
+2. Extract and run:
+   ```
+   tar -xzf BA3-v*-linux-x86_64.tar.gz
+   cd BA3-linux
+   ./BA3 examples/3pop.txt
+   ```
 
 ### 1.4 Compiling the program
 
@@ -113,42 +118,26 @@ prompt will then execute the program.
 
 ## 2 Running the program
 
-The BA3 program is a command line program. If you are familiar with the unix terminal
-you will find it straightforward to use as it adheres to standard unix conventions for
-command line options, etc. If you have never used a terminal (command line) program
-you can find a beginners guide [here](https://people.ischool.berkeley.edu/~kevin/unix-tutorial/toc.html).
-Detailed instructions for running the program on
-the Mac OS X (or other unix-based) operating system are provided below.
+BA3 is a command line program. If you are new to the terminal, a beginner's guide is available
+[here](https://people.ischool.berkeley.edu/~kevin/unix-tutorial/toc.html).
 
-### 2.1 Getting BA3 up and running on Mac OS X or Unix
+### 2.1 Getting BA3 up and running on Mac OS X or Linux
 
-#### 2.1.1 Running BA3 installed with Homebrew
-Download the examples and documentation `BA3-docs-examples.zip` and uncompress. If you uncompress
-the files on your desktop then in the Terminal type:
+#### If installed with Homebrew
+The `BA3` command is available directly. Navigate to a folder with your data and run:
 ```
-cd /Users/<login>/Desktop/BA3-docs-examples
+BA3 mydata.txt
 ```
-to run a 3 population example dataset type:
+Or use the example files from the release archive:
 ```
+cd ~/Downloads/BA3-macos
 BA3 examples/3pop.txt
 ```
 
-#### 2.1.2 Running BA3 installed from binaries on Mac or Linux
-To run the program, you will first need to start the terminal application which can be
-found in the Applications/Utilities folder on a Mac. The following description assumes that you have unzipped
-the BA3 distribution file on the Desktop. If you have placed it elsewhere you will need to
-change the commands to indicate the correct file path. Once you open terminal you will
-see a command line prompt. On a Mac, at the prompt type:
+#### If using the binary distribution
+Open Terminal (on Mac: Applications/Utilities/Terminal) and navigate to the extracted folder:
 ```
-cd /Users/<login>/Desktop/BA3.*/binary/macosx
-```
-where <login> is replaced with your account login name. On another unix computer you
-will specify the path to the binary that you unpacked (or compiled from source code).
-The unix command cd is short for "change directory" and the above command changes
-the current working directory from the user's home directory (the default) to the directory
-where the BA3 program binary resides. To run the program using an example data
-file with 3 populations (contained in the subdirectory examples) type the following command:
-```
+cd ~/Downloads/BA3-macos    # or BA3-linux on Linux
 ./BA3 examples/3pop.txt
 ```
 The prefix ./ means "current directory" and tells the operating system to look for the
@@ -199,16 +188,13 @@ The "Final mixing" values show the auto-tuned mixing parameters used during samp
 
 ### 2.2 Getting BA3 up and running on Windows
 
-You will first need to run the Windows "Command Prompt" program which will open a
-console that you can use to run the `BA3.exe` program. At the command prompt use the
-"cd" command to move to the directory where the file `BA3.exe` is found. For example,
+Open Command Prompt (search for "cmd" in the Start menu) and navigate to the extracted folder:
 ```
-C:\Users\bruce>cd Desktop\BA3Windows64
-C:\Users\bruce\Desktop\BA3Windows64
+cd Downloads\BA3-windows
 ```
-To run the example file 3pop.txt use the command:
+Run the example file:
 ```
-C:\Users\bruce\Desktop\BA3Windows64>BA3.exe examples\3pop.txt
+BA3.exe examples\3pop.txt
 ```
 
 ## 3 Data file format
