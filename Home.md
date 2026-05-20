@@ -96,7 +96,23 @@ sudo pacman -S gsl htslib
    ./BA3 examples/3pop.txt
    ```
 
-### 1.4 Compiling the program
+### 1.4 Bioconda (Linux and Mac)
+
+BA3 is also available as a [bioconda](https://bioconda.github.io/) package, which provides
+a precompiled `BA3` binary together with its `gsl` and `htslib` dependencies on Linux (x86_64)
+and macOS (Intel). This is a convenient option on HPC clusters or any environment where
+conda is already in use.
+
+If you do not already have conda installed, install
+[miniforge](https://github.com/conda-forge/miniforge) (a minimal conda distribution that uses
+conda-forge as the default channel). Then install BA3 with:
+```
+conda install -c bioconda -c conda-forge ba3
+```
+The `BA3` command will then be available in your shell. Apple Silicon (M1/M2/M3/M4) users
+should prefer Homebrew (Section 1.1) until native arm64 conda builds are published.
+
+### 1.5 Compiling the program
 
 You do not need to compile the program if you have been successful following either
 steps 1.1 or 1.2 above. The source code for the program is found in the source tarball

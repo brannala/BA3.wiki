@@ -67,24 +67,7 @@ archive by double clicking the downloaded ﬁle. A folder will be created in you
 directory containing the program executable ﬁles `BA3SNP` and `BA3MSAT`, example data ﬁles (in subfolder
 examples), and this manual (in subfolder docs). 
 
-### 1.4 Bioconda (Linux and Mac)
-
-BA3 is also available as a [bioconda](https://bioconda.github.io/) package, which provides
-a precompiled binary together with its dependencies (`gsl`, `htslib`) on Linux (x86_64 and
-aarch64) and macOS (Intel and ARM). This is the recommended option on HPC clusters and other
-environments where conda is already in use.
-
-If you do not already have conda installed, install
-[miniforge](https://github.com/conda-forge/miniforge) (a minimal conda distribution that uses
-conda-forge as the default channel). Once conda is available, install BA3 with:
-```
-conda install -c bioconda -c conda-forge ba3
-```
-The bioconda package installs a single executable named `BA3` which supports both SNP and
-microsatellite data as well as VCF input. You will want to download the documentation and
-example files (BA3-docs-examples.zip) from [here](https://github.com/brannala/BA3/releases).
-
-### 1.5 Compiling the program
+### 1.3 Compiling the program
 
 You do not need to compile the program if you have been successful following either
 steps 1.1 or 1.2 above. The source code for the program is found in the source tarball
